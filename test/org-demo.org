@@ -1,0 +1,87 @@
+#+title: pele diagrams in org-mode — live demo
+#+property: header-args:pele :exports results
+
+Every diagram below renders HERE, right under its block, with
+=ob-pele-live-mode= enabled — and when you export this file (C-c C-e),
+only the vector graphics come out, never the code blocks.
+
+* Diagrams
+
+#+begin_src pele
+flowchart LR
+  A[Emacs] --> B{ob-pele}
+  B -->|SVG, ~2 ms| C[[Rendered live in the buffer]]
+  C --> D[Live preview while you type]
+#+end_src
+
+#+begin_src pele
+sequenceDiagram
+  Emacs->>pele: render(text)
+  pele-->>Emacs: SVG
+  Note over Emacs: live preview in the buffer
+#+end_src
+
+* Data charts
+
+A sales chart — the whole source, nothing else:
+
+#+begin_src pele
+xychart-beta
+  title "Quarterly Sales"
+  x-axis [Q1, Q2, Q3, Q4]
+  y-axis "Revenue (M)" 0 --> 100
+  bar [22, 45, 68, 91]
+  line [22, 45, 68, 91]
+#+end_src
+
+#+begin_src pele
+pie
+  "Writing diagram code" : 90
+  "Fighting with a browser" : 10
+#+end_src
+
+A timeline, because org folks love these:
+
+#+begin_src pele
+timeline
+  title Project history
+  2024 : Idea
+  2025 : Prototype : First user
+  2026 : Live preview in Emacs
+#+end_src
+
+* Exporting
+
+Export this file with =C-c C-e h h= (HTML): every diagram is embedded
+as raw SVG code directly in the HTML — self-contained, no image
+folders, no external files. The =.org= source keeps only the pele code.
+
+To control what a block exports, use the standard org =:exports= header:
+
+#+begin_src pele :exports both
+flowchart LR
+  A[Code shown] --> B[and diagram too]
+#+end_src
+
+#+begin_src pele :exports none
+flowchart LR
+  A[Invisible] --> B[diagram only in live preview]
+#+end_src
+
+To also save a specific SVG to disk, add =:file= (the graphic still
+goes inline into the exported HTML):
+
+#+begin_src pele :file /tmp/ob-pele-demo-flowchart.svg
+flowchart LR
+  A[Block] --> B[":file chart.svg"]
+  B --> C[SVG on disk]
+#+end_src
+
+#+begin_src pele :file /tmp/ob-pele-demo-chart.svg
+xychart-beta
+  title "Exported with C-c C-c"
+  x-axis [A, B, C]
+  y-axis "n" 0 --> 10
+  bar [2, 6, 9]
+  line [2, 6, 9]
+#+end_src

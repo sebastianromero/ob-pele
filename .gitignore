@@ -1,0 +1,24 @@
+# Node
+node_modules/
+
+# Emacs
+*.elc
+*~
+#*#
+.#*
+
+# macOS
+.DS_Store
+
+# Agent workspace (not part of the package)
+.zwork/
+
+# Generated validation artifacts
+test/examples-svg/
+test/assets/
+test/build/
+
+# Generated org exports
+test/*.html
+test/*.tex
+test/*.pdf
